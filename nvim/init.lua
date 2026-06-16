@@ -1,4 +1,4 @@
--- Set <space> as the leader key
+-- Set <space> as the
 -- See `:help mapleader`
 --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = ' '
@@ -47,7 +47,12 @@ map('i', '<C-S-CR>', '<esc>Ox<BS>', defaults)
 map('n', '<C-CR>', 'ox<BS>', defaults)
 map('n', '<C-S-CR>', 'Ox<BS>', defaults)
 
+vim.opt.expandtab = true
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
 vim.g.sleuth_preferred_tabstop = 2
+vim.g.sleuth_preferred_shiftwidth = 2
 vim.g.sleuth_preferred_indent = 2
 
 -- Setting default shell as powershell
@@ -79,14 +84,6 @@ vim.opt.mouse = 'a'
 
 -- Don't show the mode, since it's already in the status line
 vim.opt.showmode = false
-
--- Sync clipboard between OS and Neovim.
---  Schedule the setting after `UiEnter` because it can increase startup-time.
---  Remove this option if you want your OS clipboard to remain independent.
---  See `:help 'clipboard'`
---  vim.schedule(function()
---    vim.opt.clipboard = 'unnamedplus'
---  end)
 
 -- Enable break indent
 vim.opt.breakindent = true
@@ -274,10 +271,6 @@ require('lazy').setup({
         { '<leader>r', group = '[R]ename' },
         { '<leader>s', group = '[S]earch' },
         { '<leader>w', group = '[W]rite file' },
-        { '<leader>h', group = 'Start of line' },
-        { '<leader>j', group = 'End of file' },
-        { '<leader>k', group = 'Start of file' },
-        { '<leader>l', group = 'End of line' },
         { '<leader>a', group = 'Quit [a]ll files' },
         { '<leader>t', group = '[T]oggle' },
         { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
@@ -721,11 +714,13 @@ require('lazy').setup({
         lua = { 'stylua' },
         -- Conform can also run multiple formatters sequentially
         python = { 'black', 'isort' },
+        html = { 'prettierd', 'prettier', stop_after_first = true },
         c = { 'clang-format' },
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
-        javascript = { 'prettierd', 'prettier', stop_after_first = true },
         javascriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+        javascript = { 'prettierd', 'prettier', stop_after_first = true },
+        json = { 'prettierd', 'prettier', stop_after_first = true },
         typescript = { 'prettierd', 'prettier', stop_after_first = true },
         typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
         markdown = {},
