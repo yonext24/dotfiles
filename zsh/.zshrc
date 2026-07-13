@@ -5,6 +5,10 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+function cheat {
+    curl "https://cheat.sh/$1"
+}
+
 # If you come from bash you might have to change your $PATH.
 export PATH="$PATH:/usr/sbin:/home/linuxbrew/.linuxbrew/bin"
 # Path to your Oh My Zsh installation.
