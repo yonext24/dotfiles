@@ -11,15 +11,24 @@ return {
     'MunifTanjim/nui.nvim',
   },
   keys = {
-    { '\\', ':Neotree reveal<CR>', desc = 'NeoTree reveal', silent = true },
+    { '<leader>e', ':Neotree reveal<CR>', desc = 'NeoTree reveal', silent = true },
   },
   config = function()
     require('neo-tree').setup {
       window = {
+        auto_expand_width = false,
+        width = 20,
         mappings = {
           ['<space>'] = 'none',
           ['<leader>'] = 'none',
-          ['\\'] = 'close_window',
+          ['<leader>e'] = 'close_window',
+          ['m'] = {
+            'move',
+            nowait = true,
+            config = {
+              show_path = 'relative',
+            },
+          },
         },
       },
     }
